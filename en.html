@@ -561,17 +561,48 @@
         border-radius: 18px;
         background: linear-gradient(135deg, #dff8ff, #fff1c8);
         font-size: 1.8rem;
+        margin-bottom: 10px;
+      }
+
+      .lesson-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 22px 18px;
+        box-shadow: var(--shadow);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .lesson-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 16px rgba(91, 192, 235, 0.12);
       }
 
       .lesson-card h3 {
-        margin: 16px 0 10px;
+        margin: 10px 0 10px;
         font-size: 1.3rem;
       }
 
       .lesson-card p {
-        margin: 0;
+        margin: 0 0 12px;
         color: var(--muted);
         line-height: 1.8;
+        font-size: 0.95rem;
+      }
+
+      .skill-items {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .skill-items li {
+        font-size: 0.9rem;
+        color: var(--text);
+        font-weight: 600;
       }
 
       .challenge {
@@ -644,6 +675,51 @@
         background: rgba(255, 255, 255, 0.75);
         border: 1px solid rgba(255, 202, 104, 0.3);
         font-weight: 700;
+      }
+
+      .progress-panel {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(180px, 1fr));
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .status-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f5fbff 100%);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .status-card .label {
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 0.86rem;
+      }
+
+      .status-card .value {
+        display: block;
+        margin-top: 8px;
+        font-size: clamp(1.8rem, 2vw, 2.4rem);
+        font-weight: 900;
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .badge {
+        background: #fff9d8;
+        border: 1px solid #f5d874;
+        color: #8d5a00;
+        border-radius: 999px;
+        padding: 7px 12px;
+        font-size: 0.8rem;
+        font-weight: 800;
       }
 
       footer {
@@ -755,8 +831,8 @@
               <div class="hero-box">
                 <div class="mini-board">
                   <div style="font-size: 0.8rem; color: var(--muted); font-weight: 700;">本週重點</div>
-                  <h3 style="margin: 10px 0 0; font-size: 1.8rem;">Family & School</h3>
-                  <div class="word-badges">
+                  <h3 style="margin: 10px 0 0; font-size: 1.8rem;" id="heroTopic">Family & School</h3>
+                  <div class="word-badges" id="wordBadges">
                     <span>mother</span>
                     <span>book</span>
                     <span>teacher</span>
@@ -768,9 +844,9 @@
           </div>
 
           <div class="stats">
-            <div class="stat"><strong>6</strong><span>年級內容</span></div>
-            <div class="stat"><strong>30+</strong><span>單字</span></div>
-            <div class="stat"><strong>12</strong><span>學習任務</span></div>
+            <div class="stat"><strong id="gradeCount">6</strong><span>年級內容</span></div>
+            <div class="stat"><strong id="wordCount">0</strong><span>單字</span></div>
+            <div class="stat"><strong id="taskCount">12</strong><span>學習任務</span></div>
             <div class="stat"><strong>100%</strong><span>親子友善</span></div>
           </div>
         </section>
@@ -782,12 +858,12 @@
           </div>
 
           <div class="grade-grid">
-            <article class="grade-card"><div class="grade-top"><div class="grade-badge">1</div><div class="grade-icon">🐻</div></div><h3>1年級</h3><p>認識常用字詞、顏色、數字和基本問候語。</p><ul class="list"><li>hello</li><li>one</li><li>red</li></ul></article>
-            <article class="grade-card"><div class="grade-top"><div class="grade-badge">2</div><div class="grade-icon">🐼</div></div><h3>2年級</h3><p>學習家人、學校、動物與簡單描述句型。</p><ul class="list"><li>family</li><li>school</li><li>cat</li></ul></article>
-            <article class="grade-card"><div class="grade-top"><div class="grade-badge">3</div><div class="grade-icon">🦊</div></div><h3>3年級</h3><p>建立基本句子能力，介紹食物、時間與日常生活。</p><ul class="list"><li>breakfast</li><li>time</li><li>pizza</li></ul></article>
-            <article class="grade-card"><div class="grade-top"><div class="grade-badge">4</div><div class="grade-icon">🦁</div></div><h3>4年級</h3><p>擴展生活用語，學會敘述、比較與簡單對話。</p><ul class="list"><li>favorite</li><li>weather</li><li>taller</li></ul></article>
-            <article class="grade-card"><div class="grade-top"><div class="grade-badge">5</div><div class="grade-icon">🦄</div></div><h3>5年級</h3><p>練習閱讀短文、問答與日常情境英語。</p><ul class="list"><li>holiday</li><li>travel</li><li>story</li></ul></article>
-            <article class="grade-card"><div class="grade-top"><div class="grade-badge">6</div><div class="grade-icon">🚀</div></div><h3>6年級</h3><p>提升英語表達力，導入簡易閱讀與創意寫作。</p><ul class="list"><li>experience</li><li>presentation</li><li>future</li></ul></article>
+            <article class="grade-card" data-grade="1"><div class="grade-top"><div class="grade-badge">1</div><div class="grade-icon">🐻</div></div><h3>1年級</h3><p>認識常用字詞、顏色、數字和基本問候語。</p><ul class="list"><li>hello / 你好</li><li>one / 一</li><li>red / 紅色</li></ul></article>
+            <article class="grade-card" data-grade="2"><div class="grade-top"><div class="grade-badge">2</div><div class="grade-icon">🐼</div></div><h3>2年級</h3><p>學習家人、學校、動物與簡單描述句型。</p><ul class="list"><li>mother / 媽媽</li><li>school / 學校</li><li>cat / 貓</li></ul></article>
+            <article class="grade-card" data-grade="3"><div class="grade-top"><div class="grade-badge">3</div><div class="grade-icon">🦊</div></div><h3>3年級</h3><p>建立基本句子能力，介紹食物、時間與日常生活。</p><ul class="list"><li>breakfast / 早餐</li><li>time / 時間</li><li>pizza / 披薩</li></ul></article>
+            <article class="grade-card" data-grade="4"><div class="grade-top"><div class="grade-badge">4</div><div class="grade-icon">🦁</div></div><h3>4年級</h3><p>擴展生活用語，學會敘述、比較與簡單對話。</p><ul class="list"><li>weather / 天氣</li><li>favorite / 最喜歡的</li><li>taller / 更高的</li></ul></article>
+            <article class="grade-card" data-grade="5"><div class="grade-top"><div class="grade-badge">5</div><div class="grade-icon">🦄</div></div><h3>5年級</h3><p>練習閱讀短文、問答與日常情境英語。</p><ul class="list"><li>holiday / 假期</li><li>travel / 旅行</li><li>story / 故事</li></ul></article>
+            <article class="grade-card" data-grade="6"><div class="grade-top"><div class="grade-badge">6</div><div class="grade-icon">🚀</div></div><h3>6年級</h3><p>提升英語表達力，導入簡易閱讀與創意寫作。</p><ul class="list"><li>future / 未來</li><li>presentation / 演講</li><li>creative / 有創意的</li></ul></article>
           </div>
         </section>
 
@@ -860,13 +936,99 @@
         <section class="section container" id="skills">
           <div class="section-head">
             <h2>學習重點</h2>
-            <span>四大技能一起加強</span>
+            <span>十大技能一起加強</span>
           </div>
 
           <div class="lesson-grid">
-            <article class="lesson-card"><div class="lesson-icon">🔊</div><h3>聽與說</h3><p>練習發音、模仿母語者說法，提升口語自信。</p></article>
-            <article class="lesson-card"><div class="lesson-icon">📖</div><h3>讀與寫</h3><p>認識字母、單字與簡單句子，培養閱讀與書寫能力。</p></article>
-            <article class="lesson-card"><div class="lesson-icon">🎮</div><h3>遊戲學習</h3><p>透過配對、選擇題與闖關活動，讓英語學習更有趣。</p></article>
+            <article class="lesson-card">
+              <div class="lesson-icon">🔊</div>
+              <h3>聽與說</h3>
+              <p>練習發音、模仿母語者說法，提升口語自信。</p>
+              <ul class="skill-items">
+                <li>✅ 發音練習</li>
+                <li>✅ 語調樣本</li>
+                <li>✅ 喷口流利</li>
+              </ul>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-icon">📖</div>
+              <h3>讀與寫</h3>
+              <p>認識字母、單字與簡單句子，培養閱讀與書寫能力。</p>
+              <ul class="skill-items">
+                <li>✅ 字母辨認</li>
+                <li>✅ 單字書寫</li>
+                <li>✅ 句子結構</li>
+              </ul>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-icon">🎮</div>
+              <h3>遊戲學習</h3>
+              <p>透過配對、選擇題與闖關活動，讓英語學習更有趣。</p>
+              <ul class="skill-items">
+                <li>✅ 單字配對</li>
+                <li>✅ 拼字挑戰</li>
+                <li>✅ 選擇題目</li>
+              </ul>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-icon">🌟</div>
+              <h3>日常會話</h3>
+              <p>學習旅行、粗食等日常情境英語表達。</p>
+              <ul class="skill-items">
+                <li>✅ 旅行對話</li>
+                <li>✅ 餐廳顧客</li>
+                <li>✅ 簡單求推</li>
+              </ul>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-icon">📚</div>
+              <h3>講故事</h3>
+              <p>讀世界的短故事，拓展學習視野。</p>
+              <ul class="skill-items">
+                <li>✅ 短故事</li>
+                <li>✅ 步驟閱讀</li>
+                <li>✅ 詞彙積累</li>
+              </ul>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-icon">👨</div>
+              <h3>文化探索</h3>
+              <p>了解英文國家文化、節慶與習俗。</p>
+              <ul class="skill-items">
+                <li>✅ 英零旅行</li>
+                <li>✅ 文化節慶</li>
+                <li>✅ 不同翻遊</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section container" id="progressDashboard">
+          <div class="section-head">
+            <h2>學習進度</h2>
+            <span>今天的小小英語成長紀錄</span>
+          </div>
+
+          <div class="progress-panel">
+            <div class="status-card">
+              <div class="label">星星數</div>
+              <span class="value" id="starCount">0</span>
+            </div>
+            <div class="status-card">
+              <div class="label">答對題數</div>
+              <span class="value" id="correctCount">0</span>
+            </div>
+            <div class="status-card">
+              <div class="label">等級</div>
+              <span class="value" id="levelBadge">新手</span>
+            </div>
+          </div>
+
+          <div class="status-card">
+            <div class="label">獲得徽章</div>
+            <div class="badge-row" id="badgeRow">
+              <span class="badge">新手英語家</span>
+            </div>
           </div>
         </section>
 
@@ -879,9 +1041,9 @@
           <div class="challenge">
             <div class="challenge-wrap">
               <div class="challenge-box">
-                <div class="tag">Q1</div>
-                <div class="question">What is the English word for 「書」？</div>
-                <div class="answers">
+                <div class="tag" id="q1Tag">Q1</div>
+                <div class="question" id="q1Question">What is the English word for 「書」？</div>
+                <div class="answers" id="q1Answers">
                   <button type="button" class="choice-btn" data-correct="true">book</button>
                   <button type="button" class="choice-btn">chair</button>
                   <button type="button" class="choice-btn">apple</button>
@@ -908,12 +1070,12 @@
           </div>
 
           <div class="grade-grid">
-            <article class="grade-card"><div class="grade-top"><div class="grade-badge">1</div><div class="grade-icon">🐻</div></div><h3>1年級</h3><p>字母、顏色與基本問候。</p><ul class="list"><li>hello</li><li>red</li><li>one</li></ul></article>
-            <article class="grade-card"><div class="grade-top"><div class="grade-badge">2</div><div class="grade-icon">🐼</div></div><h3>2年級</h3><p>家人、學校與動物單字。</p><ul class="list"><li>family</li><li>school</li><li>cat</li></ul></article>
-            <article class="grade-card"><div class="grade-top"><div class="grade-badge">3</div><div class="grade-icon">🦊</div></div><h3>3年級</h3><p>生活用語、食物和時間。</p><ul class="list"><li>breakfast</li><li>time</li><li>pizza</li></ul></article>
-            <article class="grade-card"><div class="grade-top"><div class="grade-badge">4</div><div class="grade-icon">🦁</div></div><h3>4年級</h3><p>形容詞與簡單說明句型。</p><ul class="list"><li>weather</li><li>favorite</li><li>happy</li></ul></article>
-            <article class="grade-card"><div class="grade-top"><div class="grade-badge">5</div><div class="grade-icon">🦄</div></div><h3>5年級</h3><p>旅行、故事與閱讀理解。</p><ul class="list"><li>holiday</li><li>travel</li><li>story</li></ul></article>
-            <article class="grade-card"><div class="grade-top"><div class="grade-badge">6</div><div class="grade-icon">🚀</div></div><h3>6年級</h3><p>未來規劃與簡報英語。</p><ul class="list"><li>future</li><li>plan</li><li>present</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">1</div><div class="grade-icon">🐻</div></div><h3>1年級</h3><p>字母、顏色與基本問候。</p><ul class="list"><li>hello / 你好</li><li>red / 紅色</li><li>one / 一</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">2</div><div class="grade-icon">🐼</div></div><h3>2年級</h3><p>家人、學校與動物單字。</p><ul class="list"><li>mother / 媽媽</li><li>school / 學校</li><li>cat / 貓</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">3</div><div class="grade-icon">🦊</div></div><h3>3年級</h3><p>生活用語、食物和時間。</p><ul class="list"><li>breakfast / 早餐</li><li>time / 時間</li><li>pizza / 披薩</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">4</div><div class="grade-icon">🦁</div></div><h3>4年級</h3><p>形容詞與簡單說明句型。</p><ul class="list"><li>weather / 天氣</li><li>favorite / 最喜歡的</li><li>happy / 快樂的</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">5</div><div class="grade-icon">🦄</div></div><h3>5年級</h3><p>旅行、故事與閱讀理解。</p><ul class="list"><li>holiday / 假期</li><li>travel / 旅行</li><li>story / 故事</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">6</div><div class="grade-icon">🚀</div></div><h3>6年級</h3><p>未來規劃與簡報英語。</p><ul class="list"><li>future / 未來</li><li>plan / 計劃</li><li>presentation / 演講</li></ul></article>
           </div>
         </div>
       </section>
@@ -923,6 +1085,21 @@
           <div class="section-head">
             <h2>進階挑戰</h2>
             <button class="btn secondary nav-btn" data-target="homePage">回首頁</button>
+          </div>
+
+          <div class="progress-panel">
+            <div class="status-card">
+              <div class="label">總星星</div>
+              <span class="value" id="starCountPage">0</span>
+            </div>
+            <div class="status-card">
+              <div class="label">正確題數</div>
+              <span class="value" id="correctCountPage">0</span>
+            </div>
+            <div class="status-card">
+              <div class="label">目前等級</div>
+              <span class="value" id="levelBadgePage">新手</span>
+            </div>
           </div>
 
           <div class="game-box">
@@ -939,9 +1116,9 @@
           <div class="challenge" style="margin-top: 24px;">
             <div class="challenge-wrap">
               <div class="challenge-box">
-                <div class="tag">Q1</div>
-                <div class="question">What is the English word for 「家人」？</div>
-                <div class="answers">
+                <div class="tag" id="q2Tag">Q1</div>
+                <div class="question" id="q2Question">What is the English word for 「家人」？</div>
+                <div class="answers" id="q2Answers">
                   <button type="button" class="choice-btn" data-correct="true">family</button>
                   <button type="button" class="choice-btn">school</button>
                   <button type="button" class="choice-btn">apple</button>
@@ -966,14 +1143,147 @@
 
     <script>
       const gradeContent = {
-        1: { tag: '1年級', title: '1年級：Hello & Numbers', words: ['hello', 'friend', 'one', 'two', 'red', 'blue', 'book', 'school'], sentences: ['Hello! My name is Amy.', 'I have two books.', 'The apple is red.'] },
-        2: { tag: '2年級', title: '2年級：Family & School', words: ['mother', 'father', 'teacher', 'classroom', 'dog', 'cat', 'school', 'friend'], sentences: ['My mother is kind.', 'I go to school by bus.', 'This is my cat.'] },
-        3: { tag: '3年級', title: '3年級：Food & Daily Life', words: ['breakfast', 'lunch', 'juice', 'rice', 'time', 'clock', 'pizza', 'banana'], sentences: ['What time is it?', 'I like fried rice.', 'We eat breakfast together.'] },
-        4: { tag: '4年級', title: '4年級：Weather & Description', words: ['weather', 'sunny', 'cloudy', 'rainy', 'taller', 'stronger', 'favorite', 'happy'], sentences: ['It is sunny today.', 'My favorite color is blue.', 'Tom is taller than me.'] },
-        5: { tag: '5年級', title: '5年級：Trips & Stories', words: ['holiday', 'travel', 'museum', 'ticket', 'story', 'map', 'adventure', 'together'], sentences: ['We traveled to the city.', 'The story is exciting.', 'Let us go on an adventure.'] },
-        6: { tag: '6年級', title: '6年級：Future & Presentation', words: ['future', 'plan', 'presentation', 'experience', 'project', 'practice', 'global', 'confident'], sentences: ['I want to be a teacher.', 'We made a great presentation.', 'Practice makes us more confident.'] }
+        1: {
+          tag: '1年級',
+          title: '1年級：Hello & Numbers',
+          topic: 'Family & School',
+          words: [
+            { en: 'hello', zh: '你好' },
+            { en: 'friend', zh: '朋友' },
+            { en: 'one', zh: '一' },
+            { en: 'two', zh: '二' },
+            { en: 'three', zh: '三' },
+            { en: 'red', zh: '紅色' },
+            { en: 'blue', zh: '藍色' },
+            { en: 'yellow', zh: '黃色' },
+            { en: 'book', zh: '書' },
+            { en: 'school', zh: '學校' },
+            { en: 'apple', zh: '蘋果' },
+            { en: 'teacher', zh: '老師' },
+            { en: 'pencil', zh: '鉛筆' },
+            { en: 'desk', zh: '課桌' },
+            { en: 'green', zh: '綠色' }
+          ],
+          sentences: ['Hello! My name is Amy.', 'I have two books.', 'The apple is red.', 'My teacher is kind.']
+        },
+        2: {
+          tag: '2年級',
+          title: '2年級：Family & School',
+          topic: 'My Family',
+          words: [
+            { en: 'mother', zh: '媽媽' },
+            { en: 'father', zh: '爸爸' },
+            { en: 'sister', zh: '姐姐/妹妹' },
+            { en: 'brother', zh: '哥哥/弟弟' },
+            { en: 'classroom', zh: '教室' },
+            { en: 'dog', zh: '狗' },
+            { en: 'cat', zh: '貓' },
+            { en: 'school', zh: '學校' },
+            { en: 'friend', zh: '朋友' },
+            { en: 'garden', zh: '花園' },
+            { en: 'window', zh: '窗戶' },
+            { en: 'happy', zh: '快樂的' },
+            { en: 'playground', zh: '遊樂場' },
+            { en: 'chair', zh: '椅子' },
+            { en: 'flower', zh: '花' }
+          ],
+          sentences: ['My mother is kind.', 'I go to school by bus.', 'This is my cat.', 'We play in the playground.']
+        },
+        3: {
+          tag: '3年級',
+          title: '3年級：Food & Daily Life',
+          topic: 'Daily Life',
+          words: [
+            { en: 'breakfast', zh: '早餐' },
+            { en: 'lunch', zh: '午餐' },
+            { en: 'dinner', zh: '晚餐' },
+            { en: 'juice', zh: '果汁' },
+            { en: 'milk', zh: '牛奶' },
+            { en: 'rice', zh: '米飯' },
+            { en: 'time', zh: '時間' },
+            { en: 'clock', zh: '時鐘' },
+            { en: 'pizza', zh: '披薩' },
+            { en: 'banana', zh: '香蕉' },
+            { en: 'plate', zh: '盤子' },
+            { en: 'fruit', zh: '水果' },
+            { en: 'bread', zh: '麵包' },
+            { en: 'egg', zh: '雞蛋' },
+            { en: 'water', zh: '水' }
+          ],
+          sentences: ['What time is it?', 'I like fried rice.', 'We eat breakfast together.', 'The milk is cold.']
+        },
+        4: {
+          tag: '4年級',
+          title: '4年級：Weather & Description',
+          topic: 'Weather',
+          words: [
+            { en: 'weather', zh: '天氣' },
+            { en: 'sunny', zh: '晴朗的' },
+            { en: 'cloudy', zh: '多雲的' },
+            { en: 'rainy', zh: '下雨的' },
+            { en: 'windy', zh: '風大的' },
+            { en: 'cold', zh: '寒冷的' },
+            { en: 'hot', zh: '炎熱的' },
+            { en: 'taller', zh: '更高的' },
+            { en: 'stronger', zh: '更強壯的' },
+            { en: 'favorite', zh: '最喜歡的' },
+            { en: 'happy', zh: '快樂的' },
+            { en: 'careful', zh: '仔細的' },
+            { en: 'quiet', zh: '安靜的' },
+            { en: 'forest', zh: '森林' },
+            { en: 'mountain', zh: '山' }
+          ],
+          sentences: ['It is sunny today.', 'My favorite color is blue.', 'Tom is taller than me.', 'The forest is quiet.']
+        },
+        5: {
+          tag: '5年級',
+          title: '5年級：Trips & Stories',
+          topic: 'Adventure',
+          words: [
+            { en: 'holiday', zh: '假期' },
+            { en: 'travel', zh: '旅行' },
+            { en: 'museum', zh: '博物館' },
+            { en: 'ticket', zh: '票' },
+            { en: 'story', zh: '故事' },
+            { en: 'map', zh: '地圖' },
+            { en: 'adventure', zh: '冒險' },
+            { en: 'together', zh: '一起' },
+            { en: 'mountain', zh: '山' },
+            { en: 'beach', zh: '海灘' },
+            { en: 'camera', zh: '相機' },
+            { en: 'train', zh: '火車' },
+            { en: 'airplane', zh: '飛機' },
+            { en: 'hotel', zh: '旅館' },
+            { en: 'suitcase', zh: '行李箱' }
+          ],
+          sentences: ['We traveled to the city.', 'The story is exciting.', 'Let us go on an adventure.', 'We took a train to the beach.']
+        },
+        6: {
+          tag: '6年級',
+          title: '6年級：Future & Presentation',
+          topic: 'Future Goals',
+          words: [
+            { en: 'future', zh: '未來' },
+            { en: 'plan', zh: '計劃' },
+            { en: 'presentation', zh: '演講' },
+            { en: 'experience', zh: '經驗' },
+            { en: 'project', zh: '專案' },
+            { en: 'practice', zh: '練習' },
+            { en: 'global', zh: '全球的' },
+            { en: 'confident', zh: '自信的' },
+            { en: 'leader', zh: '領導者' },
+            { en: 'solution', zh: '解決方案' },
+            { en: 'creative', zh: '有創意的' },
+            { en: 'challenge', zh: '挑戰' },
+            { en: 'success', zh: '成功' },
+            { en: 'dream', zh: '夢想' },
+            { en: 'university', zh: '大學' }
+          ],
+          sentences: ['I want to be a teacher.', 'We made a great presentation.', 'Practice makes us more confident.', 'My future plan is to study hard.']
+        }
       };
 
+      const allWords = Object.values(gradeContent).flatMap(grade => grade.words);
       const flashcards = [
         { word: 'hello', meaning: '你好' },
         { word: 'friend', meaning: '朋友' },
@@ -982,8 +1292,90 @@
         { word: 'teacher', meaning: '老師' },
         { word: 'family', meaning: '家人' },
         { word: 'apple', meaning: '蘋果' },
-        { word: 'sunny', meaning: '晴朗的' }
+        { word: 'sunny', meaning: '晴朗的' },
+        { word: 'travel', meaning: '旅行' },
+        { word: 'future', meaning: '未來' },
+        { word: 'creative', meaning: '有創意的' },
+        { word: 'challenge', meaning: '挑戰' },
+        { word: 'mother', meaning: '媽媽' },
+        { word: 'father', meaning: '爸爸' },
+        { word: 'sister', meaning: '姐姐/妹妹' },
+        { word: 'brother', meaning: '哥哥/弟弟' },
+        { word: 'cat', meaning: '貓' },
+        { word: 'dog', meaning: '狗' },
+        { word: 'breakfast', meaning: '早餐' },
+        { word: 'lunch', meaning: '午餐' },
+        { word: 'dinner', meaning: '晚餐' },
+        { word: 'pizza', meaning: '披薩' },
+        { word: 'banana', meaning: '香蕉' },
+        { word: 'weather', meaning: '天氣' },
+        { word: 'happy', meaning: '快樂的' },
+        { word: 'beach', meaning: '海灘' },
+        { word: 'mountain', meaning: '山' },
+        { word: 'success', meaning: '成功' },
+        { word: 'dream', meaning: '夢想' },
+        { word: 'confident', meaning: '自信的' }
       ];
+
+      const storageKey = 'en-child-progress';
+      const defaultProgress = { stars: 0, correct: 0, badges: ['新手英語家'] };
+
+      function getProgress() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+          return saved ? { ...defaultProgress, ...saved } : { ...defaultProgress };
+        } catch {
+          return { ...defaultProgress };
+        }
+      }
+
+      function setProgress(next) {
+        localStorage.setItem(storageKey, JSON.stringify(next));
+      }
+
+      function updateProgressUI() {
+        const progress = getProgress();
+        const starCountEls = document.querySelectorAll('#starCount, #starCountPage');
+        const correctCountEls = document.querySelectorAll('#correctCount, #correctCountPage');
+        const levelBadgeEls = document.querySelectorAll('#levelBadge, #levelBadgePage');
+        const badgeRow = document.getElementById('badgeRow');
+
+        starCountEls.forEach(el => { if (el) el.textContent = progress.stars; });
+        correctCountEls.forEach(el => { if (el) el.textContent = progress.correct; });
+
+        let levelName = '新手';
+        if (progress.stars >= 12) levelName = '小達人';
+        if (progress.stars >= 20) levelName = '英語勇者';
+        if (progress.stars >= 30) levelName = '英語大明星';
+
+        levelBadgeEls.forEach(el => { if (el) el.textContent = levelName; });
+
+        if (badgeRow) {
+          badgeRow.innerHTML = progress.badges.map(badge => `<span class="badge">${badge}</span>`).join('');
+        }
+      }
+
+      const wordCountEl = document.getElementById('wordCount');
+      const gradeCountEl = document.getElementById('gradeCount');
+      const heroTopicEl = document.getElementById('heroTopic');
+      const wordBadgesEl = document.getElementById('wordBadges');
+
+      function updateHomeHighlights() {
+        const totalWords = allWords.length;
+        if (wordCountEl) wordCountEl.textContent = totalWords;
+        if (gradeCountEl) gradeCountEl.textContent = Object.keys(gradeContent).length;
+
+        const randomWords = [...allWords]
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 4);
+
+        if (wordBadgesEl) {
+          wordBadgesEl.innerHTML = randomWords.map(word => `<span>${word}</span>`).join('');
+        }
+
+        const firstGrade = gradeContent[1];
+        if (heroTopicEl) heroTopicEl.textContent = firstGrade.topic;
+      }
 
       let flashIndex = 0;
       let revealMode = false;
@@ -1007,7 +1399,7 @@
         renderFlashcard();
       });
 
-      const scrambleWords = ['BOOK', 'FRIEND', 'SCHOOL', 'APPLE'];
+      const scrambleWords = ['BOOK', 'FRIEND', 'SCHOOL', 'APPLE', 'TRAVEL', 'FUTURE'];
       let scrambleIndex = 0;
       let progress = 0;
       const scrambleWord = document.getElementById('scrambleWord');
@@ -1068,12 +1460,36 @@
         const item = gradeContent[grade];
         detailTag.textContent = item.tag;
         detailTitle.textContent = item.title;
-        wordList.innerHTML = item.words.map((word) => `<li>${word}</li>`).join('');
+        wordList.innerHTML = item.words.map((w) => `<li><strong>${w.en}</strong> — ${w.zh}</li>`).join('');
         sentenceList.innerHTML = item.sentences.map((sentence) => `<li>${sentence}</li>`).join('');
         tabs.forEach((button) => {
           button.classList.toggle('active', Number(button.dataset.grade) === grade);
         });
       }
+
+      function generateRandomQuestions() {
+        const allGradeWords = [];
+        Object.values(gradeContent).forEach(grade => {
+          grade.words.forEach(w => {
+            allGradeWords.push({ en: w.en, zh: w.zh });
+          });
+        });
+        const shuffled = [...allGradeWords].sort(() => Math.random() - 0.5);
+        const questions = [];
+        for (let i = 0; i < Math.min(5, shuffled.length); i++) {
+          const correct = shuffled[i];
+          const distractors = shuffled.filter((w, idx) => idx !== i).slice(0, 3);
+          const options = [correct, ...distractors].sort(() => Math.random() - 0.5);
+          questions.push({
+            question: `What is the English word for 「${correct.zh}」？`,
+            correct: correct.en,
+            options: options.map(o => o.en)
+          });
+        }
+        return questions;
+      }
+
+      let currentQuestions = generateRandomQuestions();
 
       tabs.forEach((button) => {
         button.addEventListener('click', () => {
@@ -1081,27 +1497,66 @@
         });
       });
 
-      document.querySelectorAll('.choice-btn').forEach((button) => {
-        button.addEventListener('click', () => {
-          const isCorrect = button.dataset.correct === 'true';
-          const answerZone = button.closest('.challenge-box');
-          const result = answerZone.querySelector('.result');
-          const buttons = answerZone.querySelectorAll('.choice-btn');
+      function renderRandomQuestions() {
+        if (!currentQuestions || currentQuestions.length === 0) return;
+        const q1 = currentQuestions[0];
+        document.getElementById('q1Question').textContent = q1.question;
+        const q1Answers = document.getElementById('q1Answers');
+        q1Answers.innerHTML = q1.options.map((opt, idx) => 
+          `<button type="button" class="choice-btn" data-correct="${opt === q1.correct ? 'true' : 'false'}">${opt}</button>`
+        ).join('');
+        attachChoiceListeners();
+      }
 
-          buttons.forEach((btn) => {
-            btn.disabled = true;
-            btn.style.opacity = '0.8';
-          });
-
-          button.style.background = isCorrect ? '#dff9e8' : '#ffe8ea';
-          button.style.borderColor = isCorrect ? '#9fe5b0' : '#f4b3bf';
-          result.textContent = isCorrect ? '正確！很棒！🎉' : '再想想看！正確答案是 book';
+      function attachChoiceListeners() {
+        document.querySelectorAll('.choice-btn').forEach((button) => {
+          button.removeEventListener('click', handleChoiceClick);
+          button.addEventListener('click', handleChoiceClick);
         });
-      });
+      }
+
+      function handleChoiceClick(e) {
+        const button = e.target;
+        const isCorrect = button.dataset.correct === 'true';
+        const answerZone = button.closest('.challenge-box');
+        const result = answerZone.querySelector('.result');
+        const buttons = answerZone.querySelectorAll('.choice-btn');
+        const question = answerZone.querySelector('.question').textContent;
+
+        buttons.forEach((btn) => {
+          btn.disabled = true;
+          btn.style.opacity = '0.8';
+        });
+
+        const nextProgress = getProgress();
+
+        if (isCorrect) {
+          nextProgress.correct += 1;
+          nextProgress.stars += 3;
+          if (!nextProgress.badges.includes('單字大冒險')) nextProgress.badges.push('單字大冒險');
+          if (nextProgress.correct >= 5 && !nextProgress.badges.includes('答題高手')) nextProgress.badges.push('答題高手');
+          setProgress(nextProgress);
+          button.style.background = '#dff9e8';
+          button.style.borderColor = '#9fe5b0';
+          result.textContent = '正確！很棒！🎉';
+        } else {
+          nextProgress.stars = Math.max(0, nextProgress.stars - 1);
+          setProgress(nextProgress);
+          button.style.background = '#ffe8ea';
+          button.style.borderColor = '#f4b3bf';
+          const correctAnswer = buttons.find(b => b.dataset.correct === 'true').textContent;
+          result.textContent = `再想想看！正確答案是 ${correctAnswer}`;
+        }
+
+        updateProgressUI();
+      }
 
       renderFlashcard();
+      updateHomeHighlights();
       updateScramble();
+      updateProgressUI();
       renderGrade(1);
+      renderRandomQuestions();
       showPage('homePage');
     </script>
   </body>
