@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EN Child | 國小英語學習網</title>
+    <style>
+      :root {
+        --bg: #f5fbff;
+        --card: #ffffff;
+        --primary: #5bc0eb;
+        --primary-dark: #2a9dce;
+        --secondary: #ffd166;
+        --accent: #ff8fab;
+        --green: #7ad9a4;
+        --yellow: #ffe7a3;
+        --text: #1f2a37;
+        --muted: #667085;
+        --line: #dfeaf5;
+        --shadow: 0 12px 28px rgba(31, 42, 55, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+        background: linear-gradient(180deg, #edfaff 0%, #f9fdff 22%, #fffdf8 100%);
+        color: var(--text);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: min(1200px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid rgba(223, 234, 245, 0.9);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .brand-mark {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        font-size: 1.4rem;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav-links a,
+      .nav-links button {
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-size: 0.96rem;
+        color: var(--muted);
+        transition: all 0.2s ease;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      .nav-links a:hover,
+      .nav-links button:hover {
+        background: #eef9ff;
+        color: var(--primary-dark);
+      }
+
+      .hero {
+        padding: 42px 0 22px;
+      }
+
+      .hero-wrap {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .hero-copy {
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 34px;
+        box-shadow: var(--shadow);
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #ecfbff;
+        border: 1px solid #cfeffd;
+        color: var(--primary-dark);
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 18px 0 14px;
+        font-size: clamp(2.2rem, 4vw, 4rem);
+        line-height: 1.1;
+      }
+
+      .hero-copy p {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-size: 1.06rem;
+        line-height: 1.8;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 999px;
+        padding: 14px 22px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+        box-shadow: 0 12px 22px rgba(42, 157, 206, 0.24);
+      }
+
+      .btn.secondary {
+        background: #fff7d0;
+        color: #8d5a00;
+      }
+
+      .hero-visual {
+        position: relative;
+        min-height: 350px;
+        display: grid;
+        place-items: center;
+      }
+
+      .hero-box {
+        width: min(100%, 440px);
+        background: linear-gradient(180deg, #fffefb 0%, #eaf9ff 100%);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .mini-board {
+        background: linear-gradient(135deg, #f5fbff, #fff6d7);
+        border-radius: 22px;
+        padding: 18px;
+        border: 1px solid rgba(91, 192, 235, 0.2);
+      }
+
+      .word-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .word-badges span {
+        background: white;
+        border: 1px solid #e6f0fa;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .bubble {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        font-size: 1.8rem;
+        box-shadow: var(--shadow);
+      }
+
+      .bubble.one {
+        width: 72px;
+        height: 72px;
+        background: #fff0d8;
+        top: 18px;
+        right: 6%;
+      }
+
+      .bubble.two {
+        width: 96px;
+        height: 96px;
+        background: #dff8ff;
+        left: 6%;
+        bottom: 28px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(120px, 1fr));
+        gap: 18px;
+        margin-top: 24px;
+      }
+
+      .stat {
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        text-align: center;
+        padding: 18px 10px;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: clamp(1.4rem, 2vw, 2rem);
+        margin-bottom: 6px;
+      }
+
+      .section {
+        padding: 28px 0 18px;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(1.7rem, 2vw, 2.4rem);
+      }
+
+      .section-head span {
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .grade-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(180px, 1fr));
+        gap: 18px;
+      }
+
+      .grade-card {
+        position: relative;
+        padding: 22px 18px 18px;
+        border-radius: 26px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .grade-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 8px;
+        background: linear-gradient(90deg, #8bd3ff, #ffe7a3);
+      }
+
+      .grade-card:nth-child(2n)::before {
+        background: linear-gradient(90deg, #ffd5a9, #ff8fab);
+      }
+
+      .grade-card:nth-child(3n)::before {
+        background: linear-gradient(90deg, #8fe7b1, #7ac7ff);
+      }
+
+      .grade-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+
+      .grade-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        font-weight: 900;
+        background: #edfaff;
+        color: var(--primary-dark);
+      }
+
+      .grade-icon {
+        font-size: 1.8rem;
+      }
+
+      .grade-card h3 {
+        margin: 0 0 10px;
+        font-size: 1.45rem;
+      }
+
+      .grade-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .list {
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .list li {
+        background: #f6faff;
+        border: 1px solid #e3f0fb;
+        border-radius: 999px;
+        padding: 7px 10px;
+        font-size: 0.82rem;
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      .lesson-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(200px, 1fr));
+        gap: 20px;
+      }
+
+      .flashcard-wrap {
+        background: linear-gradient(135deg, #fffef8 0%, #eefbff 100%);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .flashcard-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .flashcard {
+        position: relative;
+        min-height: 220px;
+        border-radius: 24px;
+        border: 1px solid #dfeaf5;
+        background: linear-gradient(135deg, #ffffff 0%, #eef9ff 100%);
+        padding: 24px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .flashcard:hover {
+        transform: translateY(-2px);
+      }
+
+      .flashcard .word {
+        font-size: clamp(2rem, 3vw, 3rem);
+        font-weight: 900;
+        margin-bottom: 8px;
+      }
+
+      .flashcard .meaning {
+        color: var(--muted);
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+
+      .flashcard-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .flashcard-controls button {
+        border: none;
+        border-radius: 999px;
+        padding: 12px 18px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .flashcard-controls .next {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+      }
+
+      .flashcard-controls .flip {
+        background: #fff7d0;
+        color: #8d5a00;
+      }
+
+      .page {
+        display: none;
+      }
+
+      .page.active {
+        display: block;
+      }
+
+      .grade-detail {
+        margin-top: 30px;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+
+      .detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .detail-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .detail-tabs button {
+        border: 1px solid #dfeaf5;
+        background: white;
+        color: var(--text);
+        border-radius: 999px;
+        padding: 10px 14px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .detail-tabs button.active {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+        border-color: transparent;
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 22px;
+      }
+
+      .detail-panel {
+        background: linear-gradient(180deg, #ffffff 0%, #f5fbff 100%);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 20px;
+      }
+
+      .word-list,
+      .sentence-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .word-list li,
+      .sentence-list li {
+        background: #fff;
+        border: 1px solid #e4f0fb;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-weight: 700;
+      }
+
+      .sentence-list {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .sentence-list li {
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .lesson-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 22px 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .lesson-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #dff8ff, #fff1c8);
+        font-size: 1.8rem;
+      }
+
+      .lesson-card h3 {
+        margin: 16px 0 10px;
+        font-size: 1.3rem;
+      }
+
+      .lesson-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .challenge {
+        background: linear-gradient(135deg, #eaf9ff 0%, #fff7d8 100%);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        padding: 24px;
+        margin-top: 12px;
+        box-shadow: var(--shadow);
+      }
+
+      .challenge-wrap {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .challenge-box {
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(91, 192, 235, 0.18);
+        border-radius: 22px;
+        padding: 18px;
+      }
+
+      .question {
+        font-size: clamp(1.3rem, 2vw, 2rem);
+        font-weight: 800;
+        margin: 10px 0 18px;
+      }
+
+      .answers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .answers button {
+        flex: 1 1 140px;
+        min-height: 52px;
+        border: none;
+        border-radius: 14px;
+        background: #fff;
+        border: 1px solid #dceaf8;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .answers button:hover {
+        background: #eef9ff;
+      }
+
+      .result {
+        margin-top: 14px;
+        min-height: 28px;
+        font-weight: 800;
+        color: var(--primary-dark);
+      }
+
+      .mini-panel {
+        display: grid;
+        gap: 12px;
+      }
+
+      .mini-panel .task {
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(255, 202, 104, 0.3);
+        font-weight: 700;
+      }
+
+      footer {
+        padding: 30px 0 50px;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      @media (max-width: 900px) {
+        .hero-wrap,
+        .challenge-wrap,
+        .grade-grid,
+        .lesson-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .hero-wrap {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-copy {
+          padding: 24px 20px;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, minmax(120px, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .nav {
+          flex-direction: column;
+          justify-content: center;
+          padding: 14px 0;
+        }
+
+        .nav-links {
+          justify-content: center;
+        }
+
+        .hero {
+          padding-top: 24px;
+        }
+
+        .hero-copy,
+        .hero-box,
+        .challenge {
+          border-radius: 22px;
+        }
+
+        .grade-grid,
+        .lesson-grid,
+        .challenge-wrap,
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .section-head {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .btn {
+          width: 100%;
+          text-align: center;
+        }
+
+        .bubble.one {
+          right: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <span>EN Child</span>
+        </div>
+        <nav class="nav-links" aria-label="主選單">
+          <button class="nav-btn" data-target="homePage">首頁</button>
+          <button class="nav-btn" data-target="gradesPage">年級</button>
+          <button class="nav-btn" data-target="homePage">學習重點</button>
+          <button class="nav-btn" data-target="challengePage">挑戰</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="homePage">
+        <section class="hero container">
+          <div class="hero-wrap">
+            <div class="hero-copy">
+              <div class="tag">✨ 小小英語大冒險</div>
+              <h1>一起學英語，從今天開始開心說英文！</h1>
+              <p>
+                適合國小 1 年級到 6 年級的學生，從簡單單字、句型到生活英語，讓孩子在遊戲與練習中輕鬆學習，培養自信與興趣。
+              </p>
+              <div class="cta-row">
+                <button class="btn primary nav-btn" data-target="gradesPage">開始學習</button>
+                <button class="btn secondary nav-btn" data-target="challengePage">今日挑戰</button>
+              </div>
+            </div>
+
+            <div class="hero-visual" aria-label="學習示意圖">
+              <div class="bubble one">🎉</div>
+              <div class="bubble two">📚</div>
+              <div class="hero-box">
+                <div class="mini-board">
+                  <div style="font-size: 0.8rem; color: var(--muted); font-weight: 700;">本週重點</div>
+                  <h3 style="margin: 10px 0 0; font-size: 1.8rem;">Family & School</h3>
+                  <div class="word-badges">
+                    <span>mother</span>
+                    <span>book</span>
+                    <span>teacher</span>
+                    <span>friend</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><strong>6</strong><span>年級內容</span></div>
+            <div class="stat"><strong>30+</strong><span>單字</span></div>
+            <div class="stat"><strong>12</strong><span>學習任務</span></div>
+            <div class="stat"><strong>100%</strong><span>親子友善</span></div>
+          </div>
+        </section>
+
+        <section class="section container" id="grades">
+          <div class="section-head">
+            <h2>年級學習地圖</h2>
+            <span>由淺到深，逐步提升英語能力</span>
+          </div>
+
+          <div class="grade-grid">
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">1</div><div class="grade-icon">🐻</div></div><h3>1年級</h3><p>認識常用字詞、顏色、數字和基本問候語。</p><ul class="list"><li>hello</li><li>one</li><li>red</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">2</div><div class="grade-icon">🐼</div></div><h3>2年級</h3><p>學習家人、學校、動物與簡單描述句型。</p><ul class="list"><li>family</li><li>school</li><li>cat</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">3</div><div class="grade-icon">🦊</div></div><h3>3年級</h3><p>建立基本句子能力，介紹食物、時間與日常生活。</p><ul class="list"><li>breakfast</li><li>time</li><li>pizza</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">4</div><div class="grade-icon">🦁</div></div><h3>4年級</h3><p>擴展生活用語，學會敘述、比較與簡單對話。</p><ul class="list"><li>favorite</li><li>weather</li><li>taller</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">5</div><div class="grade-icon">🦄</div></div><h3>5年級</h3><p>練習閱讀短文、問答與日常情境英語。</p><ul class="list"><li>holiday</li><li>travel</li><li>story</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">6</div><div class="grade-icon">🚀</div></div><h3>6年級</h3><p>提升英語表達力，導入簡易閱讀與創意寫作。</p><ul class="list"><li>experience</li><li>presentation</li><li>future</li></ul></article>
+          </div>
+        </section>
+
+        <section class="section container" id="grade-detail">
+          <div class="section-head">
+            <h2>各年級學習內容</h2>
+            <span>切換查看不同年級重點</span>
+          </div>
+
+          <div class="grade-detail">
+            <div class="detail-header">
+              <div>
+                <div class="tag" id="detail-tag">1年級</div>
+                <h3 id="detail-title" style="margin: 10px 0 0; font-size: 1.8rem;">1年級：Hello & Numbers</h3>
+              </div>
+              <div class="detail-tabs" id="gradeTabs" aria-label="年級選單">
+                <button class="active" data-grade="1">1</button>
+                <button data-grade="2">2</button>
+                <button data-grade="3">3</button>
+                <button data-grade="4">4</button>
+                <button data-grade="5">5</button>
+                <button data-grade="6">6</button>
+              </div>
+            </div>
+
+            <div class="detail-grid">
+              <div class="detail-panel">
+                <h4 style="margin: 0 0 14px; font-size: 1.2rem;">單字重點</h4>
+                <ul class="word-list" id="wordList"></ul>
+              </div>
+              <div class="detail-panel">
+                <h4 style="margin: 0 0 14px; font-size: 1.2rem;">句型練習</h4>
+                <ul class="sentence-list" id="sentenceList"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section container" id="flashcards">
+          <div class="section-head">
+            <h2>英語快閃卡</h2>
+            <span>點擊卡片看答案，快速記單字</span>
+          </div>
+
+          <div class="flashcard-wrap">
+            <div class="flashcard-box">
+              <div class="flashcard" id="flashcard" aria-live="polite">
+                <div>
+                  <div class="word" id="flashWord">hello</div>
+                  <div class="meaning" id="flashMeaning">你好</div>
+                </div>
+              </div>
+              <div class="detail-panel">
+                <h4 style="margin: 0 0 14px; font-size: 1.2rem;">今日任務</h4>
+                <ul class="sentence-list">
+                  <li>✅ 讀出 5 個單字</li>
+                  <li>✅ 跟著說 2 個句子</li>
+                  <li>✅ 完成一題選擇題</li>
+                  <li>✅ 用英文問候朋友</li>
+                </ul>
+              </div>
+            </div>
+            <div class="flashcard-controls">
+              <button class="flip" id="flipCard">翻牌</button>
+              <button class="next" id="nextCard">下一張</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section container" id="skills">
+          <div class="section-head">
+            <h2>學習重點</h2>
+            <span>四大技能一起加強</span>
+          </div>
+
+          <div class="lesson-grid">
+            <article class="lesson-card"><div class="lesson-icon">🔊</div><h3>聽與說</h3><p>練習發音、模仿母語者說法，提升口語自信。</p></article>
+            <article class="lesson-card"><div class="lesson-icon">📖</div><h3>讀與寫</h3><p>認識字母、單字與簡單句子，培養閱讀與書寫能力。</p></article>
+            <article class="lesson-card"><div class="lesson-icon">🎮</div><h3>遊戲學習</h3><p>透過配對、選擇題與闖關活動，讓英語學習更有趣。</p></article>
+          </div>
+        </section>
+
+        <section class="section container" id="challenge">
+          <div class="section-head">
+            <h2>今日挑戰</h2>
+            <span>快來答題，拿到小小英語徽章</span>
+          </div>
+
+          <div class="challenge">
+            <div class="challenge-wrap">
+              <div class="challenge-box">
+                <div class="tag">Q1</div>
+                <div class="question">What is the English word for 「書」？</div>
+                <div class="answers">
+                  <button type="button" class="choice-btn" data-correct="true">book</button>
+                  <button type="button" class="choice-btn">chair</button>
+                  <button type="button" class="choice-btn">apple</button>
+                  <button type="button" class="choice-btn">window</button>
+                </div>
+                <div class="result" aria-live="polite"></div>
+              </div>
+
+              <div class="mini-panel">
+                <div class="task">✅ 先說出 5 個顏色英文</div>
+                <div class="task">✅ 朗讀 3 個生活句型</div>
+                <div class="task">✅ 完成 1 次小測驗</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="gradesPage">
+        <div class="container section">
+          <div class="section-head">
+            <h2>年級學習</h2>
+            <button class="btn secondary nav-btn" data-target="homePage">回首頁</button>
+          </div>
+
+          <div class="grade-grid">
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">1</div><div class="grade-icon">🐻</div></div><h3>1年級</h3><p>字母、顏色與基本問候。</p><ul class="list"><li>hello</li><li>red</li><li>one</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">2</div><div class="grade-icon">🐼</div></div><h3>2年級</h3><p>家人、學校與動物單字。</p><ul class="list"><li>family</li><li>school</li><li>cat</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">3</div><div class="grade-icon">🦊</div></div><h3>3年級</h3><p>生活用語、食物和時間。</p><ul class="list"><li>breakfast</li><li>time</li><li>pizza</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">4</div><div class="grade-icon">🦁</div></div><h3>4年級</h3><p>形容詞與簡單說明句型。</p><ul class="list"><li>weather</li><li>favorite</li><li>happy</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">5</div><div class="grade-icon">🦄</div></div><h3>5年級</h3><p>旅行、故事與閱讀理解。</p><ul class="list"><li>holiday</li><li>travel</li><li>story</li></ul></article>
+            <article class="grade-card"><div class="grade-top"><div class="grade-badge">6</div><div class="grade-icon">🚀</div></div><h3>6年級</h3><p>未來規劃與簡報英語。</p><ul class="list"><li>future</li><li>plan</li><li>present</li></ul></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="challengePage">
+        <div class="container section">
+          <div class="section-head">
+            <h2>進階挑戰</h2>
+            <button class="btn secondary nav-btn" data-target="homePage">回首頁</button>
+          </div>
+
+          <div class="game-box">
+            <div class="tag">拼字挑戰</div>
+            <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="scramble-box">
+              <div class="scramble-word" id="scrambleWord">BOOK</div>
+              <input id="guessInput" type="text" placeholder="請輸入正確單字" />
+              <button class="btn primary" id="checkGuess">送出答案</button>
+              <div id="gameResult" class="result" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="challenge" style="margin-top: 24px;">
+            <div class="challenge-wrap">
+              <div class="challenge-box">
+                <div class="tag">Q1</div>
+                <div class="question">What is the English word for 「家人」？</div>
+                <div class="answers">
+                  <button type="button" class="choice-btn" data-correct="true">family</button>
+                  <button type="button" class="choice-btn">school</button>
+                  <button type="button" class="choice-btn">apple</button>
+                  <button type="button" class="choice-btn">chair</button>
+                </div>
+                <div class="result" aria-live="polite"></div>
+              </div>
+              <div class="mini-panel">
+                <div class="task">✅ 複習 5 個單字</div>
+                <div class="task">✅ 朗讀 3 個句子</div>
+                <div class="task">✅ 完成英語挑戰</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">EN Child © 2026 · 讓每個孩子都愛上英語</div>
+    </footer>
+
+    <script>
+      const gradeContent = {
+        1: { tag: '1年級', title: '1年級：Hello & Numbers', words: ['hello', 'friend', 'one', 'two', 'red', 'blue', 'book', 'school'], sentences: ['Hello! My name is Amy.', 'I have two books.', 'The apple is red.'] },
+        2: { tag: '2年級', title: '2年級：Family & School', words: ['mother', 'father', 'teacher', 'classroom', 'dog', 'cat', 'school', 'friend'], sentences: ['My mother is kind.', 'I go to school by bus.', 'This is my cat.'] },
+        3: { tag: '3年級', title: '3年級：Food & Daily Life', words: ['breakfast', 'lunch', 'juice', 'rice', 'time', 'clock', 'pizza', 'banana'], sentences: ['What time is it?', 'I like fried rice.', 'We eat breakfast together.'] },
+        4: { tag: '4年級', title: '4年級：Weather & Description', words: ['weather', 'sunny', 'cloudy', 'rainy', 'taller', 'stronger', 'favorite', 'happy'], sentences: ['It is sunny today.', 'My favorite color is blue.', 'Tom is taller than me.'] },
+        5: { tag: '5年級', title: '5年級：Trips & Stories', words: ['holiday', 'travel', 'museum', 'ticket', 'story', 'map', 'adventure', 'together'], sentences: ['We traveled to the city.', 'The story is exciting.', 'Let us go on an adventure.'] },
+        6: { tag: '6年級', title: '6年級：Future & Presentation', words: ['future', 'plan', 'presentation', 'experience', 'project', 'practice', 'global', 'confident'], sentences: ['I want to be a teacher.', 'We made a great presentation.', 'Practice makes us more confident.'] }
+      };
+
+      const flashcards = [
+        { word: 'hello', meaning: '你好' },
+        { word: 'friend', meaning: '朋友' },
+        { word: 'school', meaning: '學校' },
+        { word: 'book', meaning: '書' },
+        { word: 'teacher', meaning: '老師' },
+        { word: 'family', meaning: '家人' },
+        { word: 'apple', meaning: '蘋果' },
+        { word: 'sunny', meaning: '晴朗的' }
+      ];
+
+      let flashIndex = 0;
+      let revealMode = false;
+      const flashWord = document.getElementById('flashWord');
+      const flashMeaning = document.getElementById('flashMeaning');
+
+      function renderFlashcard() {
+        const card = flashcards[flashIndex];
+        flashWord.textContent = revealMode ? card.meaning : card.word;
+        flashMeaning.textContent = revealMode ? '意思：' + card.word : '中文意思';
+      }
+
+      document.getElementById('flipCard').addEventListener('click', () => {
+        revealMode = !revealMode;
+        renderFlashcard();
+      });
+
+      document.getElementById('nextCard').addEventListener('click', () => {
+        flashIndex = (flashIndex + 1) % flashcards.length;
+        revealMode = false;
+        renderFlashcard();
+      });
+
+      const scrambleWords = ['BOOK', 'FRIEND', 'SCHOOL', 'APPLE'];
+      let scrambleIndex = 0;
+      let progress = 0;
+      const scrambleWord = document.getElementById('scrambleWord');
+      const guessInput = document.getElementById('guessInput');
+      const gameResult = document.getElementById('gameResult');
+      const progressBar = document.getElementById('progressBar');
+
+      function shuffleWord(word) {
+        const letters = word.split('');
+        for (let i = letters.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [letters[i], letters[j]] = [letters[j], letters[i]];
+        }
+        return letters.join('');
+      }
+
+      function updateScramble() {
+        const current = scrambleWords[scrambleIndex];
+        scrambleWord.textContent = shuffleWord(current);
+        guessInput.value = '';
+        gameResult.textContent = '';
+      }
+
+      document.getElementById('checkGuess').addEventListener('click', () => {
+        const answer = guessInput.value.trim().toUpperCase();
+        const current = scrambleWords[scrambleIndex].toUpperCase();
+
+        if (answer === current) {
+          progress = Math.min(progress + 25, 100);
+          progressBar.style.width = progress + '%';
+          gameResult.textContent = '正確！很棒！🎉';
+          scrambleIndex = (scrambleIndex + 1) % scrambleWords.length;
+          setTimeout(updateScramble, 700);
+        } else {
+          gameResult.textContent = '再試一次，答案是：' + current;
+        }
+      });
+
+      function showPage(targetId) {
+        document.querySelectorAll('.page').forEach((page) => {
+          page.classList.toggle('active', page.id === targetId);
+        });
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+          showPage(button.dataset.target);
+        });
+      });
+
+      const tabs = document.querySelectorAll('#gradeTabs button');
+      const detailTag = document.getElementById('detail-tag');
+      const detailTitle = document.getElementById('detail-title');
+      const wordList = document.getElementById('wordList');
+      const sentenceList = document.getElementById('sentenceList');
+
+      function renderGrade(grade) {
+        const item = gradeContent[grade];
+        detailTag.textContent = item.tag;
+        detailTitle.textContent = item.title;
+        wordList.innerHTML = item.words.map((word) => `<li>${word}</li>`).join('');
+        sentenceList.innerHTML = item.sentences.map((sentence) => `<li>${sentence}</li>`).join('');
+        tabs.forEach((button) => {
+          button.classList.toggle('active', Number(button.dataset.grade) === grade);
+        });
+      }
+
+      tabs.forEach((button) => {
+        button.addEventListener('click', () => {
+          renderGrade(Number(button.dataset.grade));
+        });
+      });
+
+      document.querySelectorAll('.choice-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+          const isCorrect = button.dataset.correct === 'true';
+          const answerZone = button.closest('.challenge-box');
+          const result = answerZone.querySelector('.result');
+          const buttons = answerZone.querySelectorAll('.choice-btn');
+
+          buttons.forEach((btn) => {
+            btn.disabled = true;
+            btn.style.opacity = '0.8';
+          });
+
+          button.style.background = isCorrect ? '#dff9e8' : '#ffe8ea';
+          button.style.borderColor = isCorrect ? '#9fe5b0' : '#f4b3bf';
+          result.textContent = isCorrect ? '正確！很棒！🎉' : '再想想看！正確答案是 book';
+        });
+      });
+
+      renderFlashcard();
+      updateScramble();
+      renderGrade(1);
+      showPage('homePage');
+    </script>
+  </body>
+</html>
